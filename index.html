@@ -6,115 +6,183 @@
   <title>Eniola Dental Care</title>
   <meta name="description" content="Complete dental care in a comfortable and friendly environment, with clinics across Ghana.">
   <link rel="icon" href="dentlogo-small.png">
+  <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="dental.css">
   <script>document.documentElement.classList.add("js");</script>
   <script src="site.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <div class="wrap">
-      <a class="logo" href="index.html">
-        <img src="dentlogo-small.png" alt="" width="160" height="156">
-        Eniola Dental Care
-      </a>
-      <nav class="site-nav" id="site-nav" aria-label="Main">
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="about.html">About</a>
-        <a href="treatments.html">Our treatments</a>
-        <a href="clinics.html">Our clinics</a>
-        <a href="contact.html">Contact us</a>
-      </nav>
-      <div class="header-actions">
-        <a class="button header-book" href="contact.html">Book appointment</a>
-        <button class="button button-outline menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-      </div>
-    </div>
+    <a class="logo" href="index.html">
+      <img src="dentlogo-small.png" alt="" width="160" height="156">
+      Eniola Dental Care
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a style="--i: 0" href="index.html" aria-current="page">Home</a>
+      <a style="--i: 1" href="about.html">About</a>
+      <a style="--i: 2" href="treatments.html">Our treatments</a>
+      <a style="--i: 3" href="clinics.html">Our clinics</a>
+      <a style="--i: 4" href="contact.html">Contact us</a>
+      <a class="button" style="--i: 5" href="contact.html">Book appointment</a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span>
+    </button>
   </header>
 
   <main>
-    <section class="hero" data-slide="0">
-      <div class="hero-stage wrap">
-        <h1>Every smile matters</h1>
-        <div class="hero-people">
-          <img class="is-shown" src="images/person-whitening.webp" alt="A young woman smiling with her hands under her chin" width="1172" height="1100">
-          <img src="images/person-checkup.webp" alt="A bearded man smiling" width="1487" height="1100">
-          <img src="images/person-implants.webp" alt="An older woman sitting on a stool, smiling" width="1056" height="1100">
+    <section class="hero">
+      <canvas class="bubbles" aria-hidden="true"></canvas>
+      <div class="hero-text">
+        <h1 data-brush>Every smile matters.</h1>
+        <p class="lead" data-reveal style="--delay: 0.35s">Our skilled dentists use advanced technology to offer complete care in a comfortable and friendly environment.</p>
+        <div class="buttons" data-reveal style="--delay: 0.5s">
+          <a class="button" href="contact.html">Book appointment</a>
+          <a class="button button-ghost" href="treatments.html">See treatments</a>
         </div>
-        <div class="hero-intro">
-          <p>Our skilled dentists use advanced technology to offer complete care in a comfortable and friendly environment.</p>
-          <div class="buttons">
-            <a class="button" href="contact.html">Book appointment</a>
-            <a class="button button-outline" href="treatments.html">See treatments</a>
-          </div>
-        </div>
-        <p class="hero-hours">We are open<br>10:00 AM to 7:00 PM</p>
       </div>
-      <div class="hero-bar on-navy">
-        <div class="wrap">
-          <div class="hero-treatment" aria-live="polite">
-            <h2>Whitening</h2>
-            <p>A gel lifts stains and brightens your teeth.</p>
-          </div>
-          <div class="hero-treatment" aria-live="polite" hidden>
-            <h2>Check-up</h2>
-            <p>A full look at your teeth and gums, and a clear plan if anything needs doing.</p>
-          </div>
-          <div class="hero-treatment" aria-live="polite" hidden>
-            <h2>Tooth implants</h2>
-            <p>A fixed replacement for a missing tooth.</p>
-          </div>
-          <a class="button" href="contact.html?treatment=Whitening">Book this</a>
-          <div class="arrows">
-            <button type="button" data-step="-1" aria-label="Previous treatment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-            <button type="button" data-step="1" aria-label="Next treatment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="people">
+        <img src="images/person-whitening.webp" alt="A young woman smiling with her hands under her chin" width="1172" height="1100" data-treatment="Whitening" data-glow="#8fe6ee" style="--at: 0; --size: 1">
+        <img src="images/person-checkup.webp" alt="A bearded man smiling" width="1487" height="1100" data-treatment="Check-up" data-glow="#ffc2dc" style="--at: 1; --size: 0.86">
+        <img src="images/person-smile.webp" alt="A woman with curly hair smiling, chin on her hand" width="881" height="1000" data-treatment="Smile design" data-glow="#ffd98a" style="--at: 2; --size: 0.93">
+        <img src="images/person-implants.webp" alt="An older woman sitting on a stool, smiling" width="1056" height="1100" data-treatment="Tooth implants" data-glow="#b9d2ff" style="--at: -2; --size: 1">
+        <img src="images/person-hygiene.webp" alt="A woman in glasses with a wide smile" width="910" height="1000" data-treatment="Dental hygiene" data-glow="#c9f0c4" style="--at: -1; --size: 0.93">
+      </div>
+      <div class="dock">
+        <div class="dock-text">
+          <div class="is-shown"><strong>Whitening</strong><p>A gel lifts stains and brightens your teeth.</p></div>
+          <div><strong>Check-up</strong><p>A full look at your teeth and gums.</p></div>
+          <div><strong>Smile design</strong><p>A plan for the shape and shade of your smile.</p></div>
+          <div><strong>Tooth implants</strong><p>A fixed replacement for a missing tooth.</p></div>
+          <div><strong>Dental hygiene</strong><p>Plaque and tartar cleared, then a polish.</p></div>
+        </div>
+        <a class="button" href="contact.html?treatment=Whitening">Book</a>
+        <div class="arrows">
+          <button type="button" data-step="-1" aria-label="Previous treatment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" data-step="1" aria-label="Next treatment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <div class="belt">
+      <div class="belt-row">
+        <ul>
+          <li><a href="treatments.html#cleaning">Check-up</a></li>
+          <li><a href="treatments.html#cleaning">Dental hygiene</a></li>
+          <li><a href="treatments.html#cleaning">Gum treatment</a></li>
+          <li><a href="treatments.html#straightening">Braces</a></li>
+          <li><a href="treatments.html#straightening">Orthodontics</a></li>
+          <li><a href="treatments.html#whitening">Whitening</a></li>
+        </ul>
+        <ul aria-hidden="true">
+          <li><a href="treatments.html#cleaning" tabindex="-1">Check-up</a></li>
+          <li><a href="treatments.html#cleaning" tabindex="-1">Dental hygiene</a></li>
+          <li><a href="treatments.html#cleaning" tabindex="-1">Gum treatment</a></li>
+          <li><a href="treatments.html#straightening" tabindex="-1">Braces</a></li>
+          <li><a href="treatments.html#straightening" tabindex="-1">Orthodontics</a></li>
+          <li><a href="treatments.html#whitening" tabindex="-1">Whitening</a></li>
+        </ul>
+        <ul aria-hidden="true">
+          <li><a href="treatments.html#cleaning" tabindex="-1">Check-up</a></li>
+          <li><a href="treatments.html#cleaning" tabindex="-1">Dental hygiene</a></li>
+          <li><a href="treatments.html#cleaning" tabindex="-1">Gum treatment</a></li>
+          <li><a href="treatments.html#straightening" tabindex="-1">Braces</a></li>
+          <li><a href="treatments.html#straightening" tabindex="-1">Orthodontics</a></li>
+          <li><a href="treatments.html#whitening" tabindex="-1">Whitening</a></li>
+        </ul>
+        <ul aria-hidden="true">
+          <li><a href="treatments.html#cleaning" tabindex="-1">Check-up</a></li>
+          <li><a href="treatments.html#cleaning" tabindex="-1">Dental hygiene</a></li>
+          <li><a href="treatments.html#cleaning" tabindex="-1">Gum treatment</a></li>
+          <li><a href="treatments.html#straightening" tabindex="-1">Braces</a></li>
+          <li><a href="treatments.html#straightening" tabindex="-1">Orthodontics</a></li>
+          <li><a href="treatments.html#whitening" tabindex="-1">Whitening</a></li>
+        </ul>
+      </div>
+      <div class="belt-row">
+        <ul>
+          <li><a href="treatments.html#whitening">Smile design</a></li>
+          <li><a href="treatments.html#whitening">Cosmetic dentistry</a></li>
+          <li><a href="treatments.html#repair">Cavity fillings</a></li>
+          <li><a href="treatments.html#repair">Root canal</a></li>
+          <li><a href="treatments.html#replacement">Tooth implants</a></li>
+          <li><a href="treatments.html#replacement">Dentures</a></li>
+        </ul>
+        <ul aria-hidden="true">
+          <li><a href="treatments.html#whitening" tabindex="-1">Smile design</a></li>
+          <li><a href="treatments.html#whitening" tabindex="-1">Cosmetic dentistry</a></li>
+          <li><a href="treatments.html#repair" tabindex="-1">Cavity fillings</a></li>
+          <li><a href="treatments.html#repair" tabindex="-1">Root canal</a></li>
+          <li><a href="treatments.html#replacement" tabindex="-1">Tooth implants</a></li>
+          <li><a href="treatments.html#replacement" tabindex="-1">Dentures</a></li>
+        </ul>
+        <ul aria-hidden="true">
+          <li><a href="treatments.html#whitening" tabindex="-1">Smile design</a></li>
+          <li><a href="treatments.html#whitening" tabindex="-1">Cosmetic dentistry</a></li>
+          <li><a href="treatments.html#repair" tabindex="-1">Cavity fillings</a></li>
+          <li><a href="treatments.html#repair" tabindex="-1">Root canal</a></li>
+          <li><a href="treatments.html#replacement" tabindex="-1">Tooth implants</a></li>
+          <li><a href="treatments.html#replacement" tabindex="-1">Dentures</a></li>
+        </ul>
+        <ul aria-hidden="true">
+          <li><a href="treatments.html#whitening" tabindex="-1">Smile design</a></li>
+          <li><a href="treatments.html#whitening" tabindex="-1">Cosmetic dentistry</a></li>
+          <li><a href="treatments.html#repair" tabindex="-1">Cavity fillings</a></li>
+          <li><a href="treatments.html#repair" tabindex="-1">Root canal</a></li>
+          <li><a href="treatments.html#replacement" tabindex="-1">Tooth implants</a></li>
+          <li><a href="treatments.html#replacement" tabindex="-1">Dentures</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="section soft">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-brush>What do you need?</h2>
+          <p class="lead" data-reveal>From routine cleanings and fillings to implants and cosmetic dentistry.</p>
+        </div>
+        <div class="picker">
+          <ul>
+            <li data-reveal style="--delay: 0.00s"><a class="is-shown" href="treatments.html#cleaning">Check-ups and cleaning</a></li>
+            <li data-reveal style="--delay: 0.08s"><a href="treatments.html#straightening">Braces and aligners</a></li>
+            <li data-reveal style="--delay: 0.16s"><a href="treatments.html#whitening">Whitening and smile design</a></li>
+            <li data-reveal style="--delay: 0.24s"><a href="treatments.html#repair">Fillings and root canal</a></li>
+            <li data-reveal style="--delay: 0.32s"><a href="treatments.html#replacement">Implants and dentures</a></li>
+          </ul>
+          <div class="picker-photos" data-reveal style="--delay: 0.15s">
+            <img class="is-shown" src="images/dentist-at-work.webp" alt="" width="1400" height="788" loading="lazy">
+            <img src="images/aligners.webp" alt="" width="1400" height="1000" loading="lazy">
+            <img src="images/bright-smile.webp" alt="" width="1000" height="667" loading="lazy">
+            <img src="images/examination.webp" alt="" width="1100" height="825" loading="lazy">
+            <img src="images/x-rays.webp" alt="" width="1100" height="733" loading="lazy">
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section wrap">
-      <h2>What do you need?</h2>
-      <ul class="tiles">
-        <li><a href="treatments.html#cleaning">
-          <img src="images/dentist-at-work.webp" alt="" width="1400" height="788" loading="lazy">
-          <span>Check-ups and cleaning</span>
-        </a></li>
-        <li><a href="treatments.html#straightening">
-          <img src="images/aligners.webp" alt="" width="1400" height="1000" loading="lazy">
-          <span>Braces and aligners</span>
-        </a></li>
-        <li><a href="treatments.html#whitening">
-          <img src="images/bright-smile.webp" alt="" width="1000" height="667" loading="lazy">
-          <span>Whitening and smile design</span>
-        </a></li>
-        <li><a href="treatments.html#repair">
-          <img src="images/examination.webp" alt="" width="1100" height="825" loading="lazy">
-          <span>Fillings and root canal</span>
-        </a></li>
-        <li><a href="treatments.html#replacement">
-          <img src="images/x-rays.webp" alt="" width="1100" height="733" loading="lazy">
-          <span>Implants and dentures</span>
-        </a></li>
-      </ul>
-    </section>
-
-    <section class="split on-navy">
-      <img src="images/clinic-garden.webp" alt="A dentist treating a patient in a bright room beside a garden" width="1600" height="1067" loading="lazy">
-      <div class="split-text">
-        <h2>20+ dental clinics across Ghana</h2>
-        <p>150+ expert dentists and a presence in 5+ countries.</p>
-        <div class="buttons">
-          <a class="button" href="clinics.html">Our clinics</a>
-          <a class="button button-outline" href="about.html">About us</a>
+    <section class="clinic-stage">
+      <div class="clinic-pin">
+        <div class="clinic-photo">
+          <img src="images/clinic-garden.webp" alt="A dentist treating a patient in a bright room beside a garden" width="1600" height="1067" loading="lazy">
+        </div>
+        <div class="clinic-text">
+          <h2 data-reveal>20+ clinics<br>across Ghana.</h2>
+          <p class="lead" data-reveal style="--delay: 0.12s">150+ expert dentists and a presence in 5+ countries.</p>
+          <div class="buttons" data-reveal style="--delay: 0.24s">
+            <a class="button button-light" href="clinics.html">See our clinics</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer on-navy">
-    <div class="wrap">
+  <footer class="site-footer">
+    <div class="container">
       <div class="footer-top">
-        <p class="footer-line">Every smile matters</p>
+        <div>
+          <p class="footer-line">Every smile matters.</p>
+          <a class="button button-light" href="contact.html">Book appointment</a>
+        </div>
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
@@ -128,7 +196,6 @@
           <li><a href="#">Twitter</a></li>
         </ul>
       </div>
-      <p class="footer-name" aria-hidden="true">Eniola Dental Care</p>
       <p class="footer-legal">&copy; 2025 Eniola Dental Care. All rights reserved.</p>
     </div>
   </footer>

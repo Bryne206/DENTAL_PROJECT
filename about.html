@@ -6,61 +6,75 @@
   <title>About | Eniola Dental Care</title>
   <meta name="description" content="Our vision is to blend advanced technology with compassionate care.">
   <link rel="icon" href="dentlogo-small.png">
+  <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="dental.css">
   <script>document.documentElement.classList.add("js");</script>
   <script src="site.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <div class="wrap">
-      <a class="logo" href="index.html">
-        <img src="dentlogo-small.png" alt="" width="160" height="156">
-        Eniola Dental Care
-      </a>
-      <nav class="site-nav" id="site-nav" aria-label="Main">
-        <a href="index.html">Home</a>
-        <a href="about.html" aria-current="page">About</a>
-        <a href="treatments.html">Our treatments</a>
-        <a href="clinics.html">Our clinics</a>
-        <a href="contact.html">Contact us</a>
-      </nav>
-      <div class="header-actions">
-        <a class="button header-book" href="contact.html">Book appointment</a>
-        <button class="button button-outline menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-      </div>
-    </div>
+    <a class="logo" href="index.html">
+      <img src="dentlogo-small.png" alt="" width="160" height="156">
+      Eniola Dental Care
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a style="--i: 0" href="index.html">Home</a>
+      <a style="--i: 1" href="about.html" aria-current="page">About</a>
+      <a style="--i: 2" href="treatments.html">Our treatments</a>
+      <a style="--i: 3" href="clinics.html">Our clinics</a>
+      <a style="--i: 4" href="contact.html">Contact us</a>
+      <a class="button" style="--i: 5" href="contact.html">Book appointment</a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span>
+    </button>
   </header>
 
   <main>
-    <section class="opening" style="--band: var(--pink)">
-      <div class="opening-text">
-        <h1>About Eniola</h1>
-        <p>Our vision is to blend advanced technology with compassionate care to create a welcoming space. We aim to inspire confident, healthy smiles through innovation and personalized treatment.</p>
-      </div>
-      <img src="patient%20smiling.jpeg" alt="A smiling patient in the chair while a dentist holds a mirror and probe" width="736" height="736">
-    </section>
-
-    <section class="section wrap">
-      <div class="photos">
-        <img src="images/dentist-at-work.webp" alt="A dentist in blue scrubs treating a patient" width="1400" height="788" loading="lazy">
-        <img src="Dentalcare.jpeg" alt="A dentist examining a patient" width="735" height="490" loading="lazy">
-        <img src="images/dentist-laughing.webp" alt="A dentist laughing beside a patient" width="900" height="1350" loading="lazy">
+    <section class="page-head">
+      <canvas class="bubbles" aria-hidden="true"></canvas>
+      <div class="container">
+        <h1 data-brush>About Eniola.</h1>
+        <p class="lead" data-reveal style="--delay: 0.35s">Our vision is to blend advanced technology with compassionate care to create a welcoming space.</p>
       </div>
     </section>
 
-    <section class="section mist">
-      <div class="wrap">
-        <h2>What our patients say</h2>
+    <div class="photo wide-photo" data-photo>
+      <img src="images/dentist-at-work.webp" alt="A dentist in blue scrubs treating a patient" width="1400" height="788">
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-brush>Confident,<br>healthy smiles.</h2>
+          <p class="lead" data-reveal>We aim to inspire them through innovation and personalized treatment.</p>
+        </div>
+        <div class="gallery">
+          <div class="photo" data-photo>
+            <img src="patient%20smiling.jpeg" alt="A smiling patient in the chair while a dentist holds a mirror and probe" width="736" height="736" loading="lazy">
+          </div>
+          <div class="photo" data-photo style="--delay: 0.15s">
+            <img src="images/dentist-laughing.webp" alt="A dentist laughing beside a patient" width="900" height="1350" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-brush>What our patients say.</h2>
+        </div>
         <div class="quotes">
-          <figure>
+          <figure data-reveal style="--delay: 0.00s">
             <blockquote>“The staff was amazing! I was nervous at first, but they made me feel completely at ease.”</blockquote>
             <figcaption>Victoria K.</figcaption>
           </figure>
-          <figure>
+          <figure data-reveal style="--delay: 0.12s">
             <blockquote>“My teeth have never looked better. Highly recommend Eniola Smiles!”</blockquote>
             <figcaption>Samuel A.</figcaption>
           </figure>
-          <figure>
+          <figure data-reveal style="--delay: 0.24s">
             <blockquote>“Professional, friendly, and gentle. I felt cared for every step of the way.”</blockquote>
             <figcaption>Grace M.</figcaption>
           </figure>
@@ -68,18 +82,21 @@
       </div>
     </section>
 
-    <section class="section wrap next-step">
-      <h2>Come and meet us</h2>
-      <div class="buttons">
-        <a class="button" href="contact.html">Book appointment</a>
+    <section class="section">
+      <div class="container closing">
+        <h2 data-brush>Come and meet us.</h2>
+        <a class="button" data-reveal style="--delay: 0.25s" href="contact.html">Book appointment</a>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer on-navy">
-    <div class="wrap">
+  <footer class="site-footer">
+    <div class="container">
       <div class="footer-top">
-        <p class="footer-line">Every smile matters</p>
+        <div>
+          <p class="footer-line">Every smile matters.</p>
+          <a class="button button-light" href="contact.html">Book appointment</a>
+        </div>
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
@@ -93,7 +110,6 @@
           <li><a href="#">Twitter</a></li>
         </ul>
       </div>
-      <p class="footer-name" aria-hidden="true">Eniola Dental Care</p>
       <p class="footer-legal">&copy; 2025 Eniola Dental Care. All rights reserved.</p>
     </div>
   </footer>
