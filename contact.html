@@ -1,417 +1,89 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Denta Care - Contact Us</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    
-    <style>
-        /*
-            -------------------------------------------
-            GENERAL/BASE STYLES
-            -------------------------------------------
-        */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            line-height: 1.6;
-            color: #333333; /* text-dark */
-            background-color: #fff5f8; /* background-light */
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        .section-heading {
-            font-size: 2.2rem;
-            font-weight: 700;
-            color: #E91E63; /* primary-color */
-            margin-bottom: 30px;
-            text-align: center;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 12px 25px;
-            font-size: 1rem;
-            font-weight: 600;
-            text-decoration: none;
-            border-radius: 5px;
-            transition: background-color 0.3s ease;
-            cursor: pointer;
-            border: none;
-        }
-
-        /*
-            -------------------------------------------
-            HEADER / NAVIGATION STYLES
-            -------------------------------------------
-        */
-        .header {
-            background-color: #ffffff; /* text-light (white) */
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-            padding: 15px 0;
-        }
-
-        .header-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .logo{
-            display: flex;
-            flex-direction: row;
-            gap: 10px;
-            flex-wrap: wrap;
-            align-items: center;
-        }.logotext{
-            display: block;
-            max-width: 20px;
-            font-weight: 600;
-            color: #e661a1;
-        }
-        .logo span{
-            font-size: 17px;
-            color: #19d4d4;
-            font-weight: 900;
-        }
-        .nav a {
-            color: #333333; /* text-dark */
-            text-decoration: none;
-            font-weight: 500;
-            margin-left: 30px;
-            transition: color 0.3s ease;
-            padding: 5px 0;
-            position: relative;
-        }
-
-        .nav a:hover,
-        .nav a.current {
-            color: #e661a1; /* primary-color */
-        }
-
-        .nav a.current::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            bottom: -5px;
-            width: 100%;
-            height: 2px;
-            background-color: #E91E63; /* primary-color */
-        }
-
-        .btn-header {
-            background-color: #e661a1; /* primary-color */
-            color: #ffffff; /* text-light */
-            padding: 10px 20px;
-        }
-
-        .btn-header:hover {
-            background-color: #C2185B; /* Darker pink on hover */
-        }
-
-        /*
-            -------------------------------------------
-            BANNER SECTION STYLES
-            -------------------------------------------
-        */
-        .banner-section {
-            /* Gradient: Light Pink to Bright Pink */
-            background: linear-gradient(135deg, #FFC0CB 0%, #e661a1 100%);
-            color: #ffffff; /* text-light */
-            padding: 80px 0;
-            text-align: center;
-        }
-
-        .banner-title {
-            font-size: 4rem;
-            font-weight: 800;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-        }
-
-        .banner-subtitle {
-            font-size: 1.2rem;
-            font-weight: 300;
-        }
-
-
-        /*
-            -------------------------------------------
-            MAIN CONTACT SECTION STYLES
-            -------------------------------------------
-        */
-        .contact-section {
-            padding: 80px 0;
-            background-color: #ffffff; /* White background for the form area */
-        }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 2fr 1fr; /* Form takes 2/3, details take 1/3 */
-            gap: 50px;
-            align-items: flex-start;
-        }
-
-        /* --- Form Styles --- */
-        .contact-form-container {
-            padding: 30px;
-            border-radius: 10px;
-            background-color: #fff5f8; /* background-light */
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-        }
-
-        .contact-form .section-heading {
-            text-align: left;
-            margin-top: 0;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group label {
-            display: block;
-            font-weight: 600;
-            margin-bottom: 5px;
-            color: #E91E63; /* primary-color */
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            font-size: 1rem;
-            font-family: 'Poppins', sans-serif;
-            transition: border-color 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            border-color: #E91E63; /* primary-color */
-            outline: none;
-            box-shadow: 0 0 5px rgba(233, 30, 99, 0.5);
-        }
-
-        .btn-submit {
-            background-color: #e661a1; /* primary-color */
-            color: #ffffff; /* text-light */
-            width: 100%;
-            padding: 15px;
-            font-size: 1.1rem;
-            letter-spacing: 1px;
-        }
-
-        .btn-submit:hover {
-            background-color: #c04882;
-        }
-
-        /* --- Details & Image Styles --- */
-        .contact-details-container .section-heading {
-            text-align: left;
-        }
-
-        .contact-detail-box {
-            display: flex;
-            align-items: flex-start;
-            margin-bottom: 25px;
-        }
-
-        .detail-icon {
-            font-size: 1.5rem;
-            color: #FF80AB; /* accent-color */
-            margin-right: 15px;
-            min-width: 30px; /* Ensures text aligns neatly */
-        }
-
-        .detail-info {
-            font-size: 1.1rem;
-            font-weight: 400;
-            color: #333333; /* text-dark */
-        }
-
-        .image-frame {
-            margin-top: 40px;
-            border: 5px solid #FFC0CB; /* secondary-color */
-            border-radius: 15px;
-            overflow: hidden;
-            position: relative;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            background-color: #ffffff; /* text-light */
-        }
-
-        .contact-image {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-
-        .image-caption {
-            background-color: #e661a1; /* primary-color */
-            color: #ffffff; /* text-light */
-            text-align: center;
-            padding: 10px;
-            font-weight: 600;
-            font-style: italic;
-            font-size: 0.9rem;
-        }
-
-
-        /*
-            -------------------------------------------
-            FOOTER STYLES
-            -------------------------------------------
-        */
-        .footer {
-            background-color: #e661a1#E91E63; /* primary-color */
-            color: #ffffff; /* text-light */
-            text-align: center;
-            padding: 20px 0;
-            font-size: 0.9rem;
-        }
-
-        /*
-            -------------------------------------------
-            RESPONSIVE DESIGN (for Mobile/Tablet)
-            -------------------------------------------
-        */
-        @media (max-width: 900px) {
-            .contact-grid {
-                grid-template-columns: 1fr; /* Stacks columns on smaller screens */
-                gap: 40px;
-            }
-
-            .banner-title {
-                font-size: 3rem;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .header-content {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .nav {
-                margin: 15px 0;
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-
-            .nav a {
-                margin: 0 10px;
-                font-size: 0.9rem;
-            }
-
-            .btn-header {
-                margin-top: 10px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact us | Eniola Dental Care</title>
+  <meta name="description" content="Send Eniola Dental Care a message, or find our address, phone number and opening hours.">
+  <link rel="icon" href="dentlogo-small.png">
+  <link rel="stylesheet" href="dental.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="site.js" defer></script>
 </head>
 <body>
-
-    <header class="header">
-        <div class="container header-content">
-            <div class="logo">
-                   <img src="dentlogo.png" height="56px">
-                    <div class="logotext">
-                        ENIOLA
-                        DENTAL CARE
-                    </div>
-                </div>
-            <nav class="nav">
-                <a href="index.html" class="nav-link">HOME</a>
-                <a href="#" class="nav-link">ABOUT</a>
-                <a href="#" class="nav-link">OUR TREATMENTS</a>
-                <a href="#" class="nav-link">OUR CLINICS</a>
-                <a href="#" class="nav-link current">CONTACT US</a>
-            </nav>
-            <a href="#" class="btn btn-header">BOOK APPOINTMENT <i class="fas fa-arrow-right"></i></a>
-        </div>
+  <div class="contact-page">
+    <div class="contact-header">
+    <header class="site-header wrap">
+      <a class="logo" href="index.html">
+        <img src="dentlogo-small.png" alt="" width="160" height="156">
+        Eniola Dental Care
+      </a>
+      <button class="button menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#treatments">Our treatments</a>
+        <a href="index.html#clinics">Our clinics</a>
+        <a href="contact.html" aria-current="page">Contact us</a>
+        <a class="button" href="contact.html#message-form">Book appointment</a>
+      </nav>
     </header>
+    </div>
 
-    <section class="banner-section">
-        <div class="container banner-content">
-            <h2 class="banner-title">LET'S CONNECT</h2>
-            <p class="banner-subtitle">We are here to answer your questions and provide the best dental care.</p>
-        </div>
-    </section>
+    <main class="contact wrap">
+      <section class="contact-info">
+        <h1>Let's connect</h1>
+        <p>We are here to answer your questions and provide the best dental care.</p>
+        <dl class="details">
+          <dt>Visit</dt>
+          <dd>123 Pink Street, London, UK, SW1A 0AA</dd>
+          <dt>Call</dt>
+          <dd><a href="tel:+442012345678">+44 20 1234 5678</a></dd>
+          <dt>Email</dt>
+          <dd><a href="mailto:hello@dentacare.com">hello@dentacare.com</a></dd>
+          <dt>Open</dt>
+          <dd>Monday to Friday, 9:00 AM to 6:00 PM</dd>
+        </dl>
+        <img class="contact-mouth" src="dentalban.webp" alt="" width="1119" height="1200">
+      </section>
 
-    <section class="contact-section">
-        <div class="container contact-grid">
-            
-            <div class="contact-form-container">
-                <h3 class="section-heading">Send Us a Message</h3>
-                <form class="contact-form">
-                    <div class="form-group">
-                        <label for="name">Full Name</label>
-                        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Email Address</label>
-                        <input type="email" id="email" name="email" placeholder="Enter your email address" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="phone">Phone Number</label>
-                        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number">
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Your Message</label>
-                        <textarea id="message" name="message" rows="5" placeholder="Tell us how we can help..." required></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-submit">SUBMIT ENQUIRY</button>
-                </form>
-            </div>
+      <section class="contact-form" id="message-form">
+        <h2>Send us a message</h2>
+        <form>
+          <div class="field">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="phone">Phone number (optional)</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="message">Your message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Tell us how we can help" required></textarea>
+          </div>
+          <button class="button" type="submit">Send message</button>
+        </form>
+      </section>
+    </main>
+  </div>
 
-            <div class="contact-details-container">
-                <h3 class="section-heading">Our Information</h3>
-                
-                <div class="contact-detail-box">
-                    <i class="fas fa-map-marker-alt detail-icon"></i>
-                    <p class="detail-info">123 Pink Street, London, UK - SW1A 0AA</p>
-                </div>
-                <div class="contact-detail-box">
-                    <i class="fas fa-phone-alt detail-icon"></i>
-                    <p class="detail-info">+44 20 1234 5678</p>
-                </div>
-                <div class="contact-detail-box">
-                    <i class="fas fa-envelope detail-icon"></i>
-                    <p class="detail-info">hello@dentacare.com</p>
-                </div>
-                <div class="contact-detail-box">
-                    <i class="fas fa-clock detail-icon"></i>
-                    <p class="detail-info">Mon - Fri: 09:00 AM - 06:00 PM</p>
-                </div>
-
-                <div class="image-frame">
-                    <img src="dentalban.png" alt="A promotional pink dental graphic" class="contact-image">
-                    <p class="image-caption">Your smile is our priority!</p>
-                </div>
-
-            </div>
-
-        </div>
-    </section>
-
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2025 Denta Care. All rights reserved.</p>
-        </div>
-    </footer>
-
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <p class="footer-name">Eniola Dental Care</p>
+        <p>&copy; 2025 Eniola Dental Care. All rights reserved.</p>
+      </div>
+      <ul class="socials">
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Twitter</a></li>
+      </ul>
+    </div>
+  </footer>
 </body>
 </html>
