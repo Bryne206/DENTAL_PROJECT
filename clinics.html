@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our clinics | Eniola Dental Care</title>
+  <meta name="description" content="20+ dental clinics across Ghana, open 10:00 AM to 7:00 PM.">
+  <link rel="icon" href="dentlogo-small.png">
+  <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="dental.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">
+      <img src="dentlogo-small.png" alt="" width="160" height="156">
+      Eniola Dental Care
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a style="--i: 0" href="index.html">Home</a>
+      <a style="--i: 1" href="about.html">About</a>
+      <a style="--i: 2" href="treatments.html">Our treatments</a>
+      <a style="--i: 3" href="clinics.html" aria-current="page">Our clinics</a>
+      <a style="--i: 4" href="contact.html">Contact us</a>
+      <a class="button" style="--i: 5" href="contact.html">Book appointment</a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <canvas class="bubbles" aria-hidden="true"></canvas>
+      <div class="container">
+        <h1 data-brush>Our clinics.</h1>
+        <p class="lead" data-reveal style="--delay: 0.35s">Bright, calm and friendly. We are open 10:00 AM to 7:00 PM.</p>
+      </div>
+    </section>
+
+    <div class="photo wide-photo" data-photo>
+      <img src="images/clinic-room.webp" alt="A bright treatment room with an aqua dental chair" width="1600" height="1068">
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <dl class="numbers">
+          <div data-reveal><dt>expert dentists</dt><dd data-count="150">150+</dd></div>
+          <div data-reveal style="--delay: 0.12s"><dt>dental clinics across Ghana</dt><dd data-count="20">20+</dd></div>
+          <div data-reveal style="--delay: 0.24s"><dt>countries</dt><dd data-count="5">5+</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0">
+      <div class="container gallery">
+        <div class="photo" data-photo>
+          <img src="images/clinic-garden.webp" alt="A treatment room beside a garden" width="1600" height="1067" loading="lazy">
+        </div>
+        <div class="photo" data-photo style="--delay: 0.15s">
+          <img src="images/clinic-chair.webp" alt="A treatment room with white cabinets and an aqua chair" width="1200" height="802" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <div class="soft">
+    <section class="section">
+      <div class="container closing">
+        <h2 data-brush>Ready when you are.</h2>
+        <a class="button" data-reveal style="--delay: 0.25s" href="contact.html">Book appointment</a>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="footer-line">Every smile matters.</p>
+          <a class="button button-light" href="contact.html">Book appointment</a>
+        </div>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="treatments.html">Our treatments</a></li>
+          <li><a href="clinics.html">Our clinics</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+        <ul>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Twitter</a></li>
+        </ul>
+      </div>
+      <p class="footer-legal">&copy; 2025 Eniola Dental Care. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
