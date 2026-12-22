@@ -4,14 +4,36 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact us | Eniola Dental Care</title>
-  <meta name="description" content="Book an appointment or send Eniola Dental Care a message.">
+  <meta name="description" content="Book an appointment with Eniola Dental Care on WhatsApp.">
   <link rel="icon" href="dentlogo-small.png">
   <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="dental.css">
-  <script>document.documentElement.classList.add("js");</script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-title" content="Eniola Dental">
+  <script>
+    // Runs before the first paint: theme for this visit, and the opening screen once per launch
+    (function (root) {
+      root.classList.add("js");
+      try {
+        root.dataset.theme = sessionStorage.getItem("theme") || "light";
+        if (!sessionStorage.getItem("opened")) root.classList.add("show-loader");
+        sessionStorage.setItem("opened", "yes");
+      } catch (error) {
+        root.dataset.theme = "light";
+      }
+    })(document.documentElement);
+  </script>
   <script src="site.js" defer></script>
 </head>
 <body>
+  <div class="loader" aria-hidden="true">
+    <img src="dentlogo-small.png" alt="" width="160" height="156">
+    <p class="loader-name"><span>Eniola Dental Care</span><span>Eniola Dental Care</span></p>
+    <p class="loader-percent">0%</p>
+  </div>
+
   <header class="site-header">
     <a class="logo" href="index.html">
       <img src="dentlogo-small.png" alt="" width="160" height="156">
@@ -25,9 +47,20 @@
       <a style="--i: 4" href="contact.html" aria-current="page">Contact us</a>
       <a class="button" style="--i: 5" href="contact.html">Book appointment</a>
     </nav>
-    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
-      <span></span><span></span>
-    </button>
+    <div class="header-tools">
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <g><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g>
+          <path class="moon" d="M20 14.5A8.3 8.3 0 0 1 9.5 4 8.3 8.3 0 1 0 20 14.5z"/>
+        </svg>
+      </button>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="-18 -14 36 28" aria-hidden="true">
+          <g><path class="handle" d="M-16-1.4h10c1.8 0 2.4.4 4.2.4H15a1.4 1.4 0 0 1 0 2.8H-16a1.5 1.5 0 0 1 0-3.2z"/><path class="bristles" d="M-16-7h2.1v4.8H-16zM-13.1-7h2.1v4.8h-2.1zM-10.2-7h2.1v4.8h-2.1zM-7.3-7h2.1v4.8h-2.1z"/></g>
+          <g><path class="handle" d="M-16-1.4h10c1.8 0 2.4.4 4.2.4H15a1.4 1.4 0 0 1 0 2.8H-16a1.5 1.5 0 0 1 0-3.2z"/><path class="bristles" d="M-16-7h2.1v4.8H-16zM-13.1-7h2.1v4.8h-2.1zM-10.2-7h2.1v4.8h-2.1zM-7.3-7h2.1v4.8h-2.1z"/></g>
+        </svg>
+      </button>
+    </div>
   </header>
 
   <main>
@@ -39,31 +72,25 @@
       </div>
     </section>
 
-    <div class="container contact">
-      <dl class="details">
-        <div data-reveal><dt>Visit</dt><dd>123 Pink Street, London, UK, SW1A 0AA</dd></div>
-        <div data-reveal style="--delay: 0.08s"><dt>Call</dt><dd><a href="tel:+442012345678">+44 20 1234 5678</a></dd></div>
-        <div data-reveal style="--delay: 0.16s"><dt>Email</dt><dd><a href="mailto:hello@dentacare.com">hello@dentacare.com</a></dd></div>
-        <div data-reveal style="--delay: 0.24s"><dt>Open</dt><dd>Monday to Friday, 9:00 AM to 6:00 PM</dd></div>
-      </dl>
+    <div class="contact">
+      <div>
+        <dl class="details">
+          <div data-reveal><dt>Visit</dt><dd>27 Oxford Street, Osu, Accra</dd></div>
+          <div data-reveal style="--delay: 0.08s"><dt>Call or WhatsApp</dt><dd><a href="tel:+233593827862">+233 59 382 7862</a></dd></div>
+          <div data-reveal style="--delay: 0.16s"><dt>Open</dt><dd>Monday to Friday, 8:00 AM to 5:00 PM</dd></div>
+        </dl>
+        <div class="buttons quick" data-reveal style="--delay: 0.24s">
+          <a class="button button-ghost" href="https://wa.me/233593827862?text=Hello%20Eniola%20Dental%20Care%2C%20I%20have%20a%20question." target="_blank" rel="noopener">Ask on WhatsApp</a>
+          <a class="button button-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Oxford%20Street%2C%20Osu%2C%20Accra" target="_blank" rel="noopener">Get directions</a>
+        </div>
+      </div>
 
       <section class="booking" aria-label="Book an appointment" data-reveal style="--delay: 0.15s">
         <form>
+          <h2>Book a visit</h2>
           <div class="fields">
             <div class="field-wide">
-              <label for="name">Full name</label>
-              <input type="text" id="name" name="name" autocomplete="name" required>
-            </div>
-            <div>
-              <label for="email">Email address</label>
-              <input type="email" id="email" name="email" autocomplete="email" required>
-            </div>
-            <div>
-              <label for="phone">Phone <span>optional</span></label>
-              <input type="tel" id="phone" name="phone" autocomplete="tel">
-            </div>
-            <div>
-              <label for="treatment">Treatment <span>optional</span></label>
+              <label for="treatment">Treatment</label>
               <select id="treatment" name="treatment">
                 <option value="">Not sure yet</option>
                 <option>Check-up</option>
@@ -80,18 +107,48 @@
                 <option>Dentures</option>
               </select>
             </div>
+            <fieldset class="field-wide">
+              <legend>Day</legend>
+              <div class="days"></div>
+            </fieldset>
+            <fieldset class="field-wide">
+              <legend>Time</legend>
+              <div class="times"></div>
+            </fieldset>
             <div>
-              <label for="date">Preferred date <span>optional</span></label>
-              <input type="date" id="date" name="date">
+              <label for="name">Full name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required>
+            </div>
+            <div>
+              <label for="phone">Phone number</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" required>
             </div>
             <div class="field-wide">
-              <label for="message">Your message</label>
-              <textarea id="message" name="message" placeholder="Tell us how we can help" required></textarea>
+              <label for="message">Anything we should know? <span>optional</span></label>
+              <textarea id="message" name="message"></textarea>
             </div>
           </div>
-          <button class="button" type="submit">Send request</button>
-          <p class="form-note" role="status"></p>
+          <button class="button" type="submit">Continue</button>
         </form>
+
+        <div class="booked" tabindex="-1" hidden>
+          <svg class="booked-tick" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14.5 25l6.5 6.5L34 17.5"/></svg>
+          <h2>Almost done, <span data-put="name"></span>.</h2>
+          <p>Send your request on WhatsApp and the clinic will confirm it with you.</p>
+          <dl class="details">
+            <div><dt>Treatment</dt><dd data-put="treatment"></dd></div>
+            <div><dt>Day</dt><dd data-put="day"></dd></div>
+            <div><dt>Time</dt><dd data-put="time"></dd></div>
+          </dl>
+          <div class="buttons">
+            <a class="button send" href="https://wa.me/233593827862" target="_blank" rel="noopener">Send on WhatsApp</a>
+            <a class="button button-ghost calendar" href="https://calendar.google.com" target="_blank" rel="noopener">Add to Google Calendar</a>
+          </div>
+          <div class="booked-more">
+            <button class="text-button change" type="button">Change it</button>
+            <button class="text-button cancel" type="button">Start over</button>
+          </div>
+        </div>
       </section>
     </div>
   </main>
@@ -101,7 +158,10 @@
       <div class="footer-top">
         <div>
           <p class="footer-line">Every smile matters.</p>
-          <a class="button button-light" href="contact.html">Book appointment</a>
+          <div class="buttons">
+            <a class="button button-light" href="contact.html">Book appointment</a>
+            <button class="button install" type="button">Install app</button>
+          </div>
         </div>
         <ul>
           <li><a href="index.html">Home</a></li>
@@ -110,14 +170,21 @@
           <li><a href="clinics.html">Our clinics</a></li>
           <li><a href="contact.html">Contact us</a></li>
         </ul>
-        <ul>
-          <li><a href="#">Facebook</a></li>
-          <li><a href="#">Instagram</a></li>
-          <li><a href="#">Twitter</a></li>
-        </ul>
+        <dl>
+          <dt>Visit</dt>
+          <dd>27 Oxford Street, Osu, Accra</dd>
+          <dd>Monday to Friday, 8:00 AM to 5:00 PM</dd>
+          <dd><a href="https://wa.me/233593827862" target="_blank" rel="noopener">WhatsApp +233 59 382 7862</a></dd>
+        </dl>
       </div>
       <p class="footer-legal">&copy; 2025 Eniola Dental Care. All rights reserved.</p>
     </div>
   </footer>
+
+  <dialog class="sheet" aria-label="Install the app">
+    <h2>Install the app</h2>
+    <ol></ol>
+    <button class="button" type="button">Got it</button>
+  </dialog>
 </body>
 </html>
