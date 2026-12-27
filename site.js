@@ -337,8 +337,8 @@ all(".bubbles").forEach((canvas) => {
 /* ---------- Contact: demo booking ---------- */
 
 // Demo: the days and times are generated here, not read from a real diary. The
-// appointment is kept only on this device, and the clinic hears about it only
-// when the visitor sends the WhatsApp message.
+// details are never stored, so the next person on a shared device can't see them;
+// the clinic hears about the visit only when the visitor sends the WhatsApp message.
 const booking = document.querySelector(".booking");
 
 if (booking) {
@@ -408,7 +408,7 @@ if (booking) {
     })}`;
   };
 
-  const showBooked = (visit, focus) => {
+  const showBooked = (visit) => {
     const put = (name, text) => { booked.querySelector(`[data-put="${name}"]`).textContent = text; };
     put("name", visit.name.split(" ")[0]);
     put("treatment", visit.treatment || "Not sure yet");
@@ -418,20 +418,14 @@ if (booking) {
     booked.querySelector(".calendar").href = calendarLink(visit);
     form.hidden = true;
     booked.hidden = false;
-    if (focus) {
-      booked.focus({ preventScroll: true });
-      booking.scrollIntoView({ block: "start" });
-    }
+    booked.focus({ preventScroll: true });
+    booking.scrollIntoView({ block: "start" });
   };
 
   const showForm = () => {
     booked.hidden = true;
     form.hidden = false;
     booking.scrollIntoView({ block: "start" });
-  };
-
-  const readVisit = () => {
-    try { return JSON.parse(keep.get("localStorage", "visit")); } catch { return null; }
   };
 
   drawDays();
@@ -441,13 +435,9 @@ if (booking) {
   const match = [...form.elements.treatment.options].find((option) => option.value === wanted);
   if (match) match.selected = true;
 
-  let visit = readVisit();
-  if (visit && startOf(visit) < new Date()) {
-    keep.drop("localStorage", "visit");
-    visit = null;
-  }
-  // Someone who came to book a particular treatment gets the form, not the old visit
-  if (visit && !match) showBooked(visit);
+  let visit = null;
+  // Earlier versions saved the booking on the device; clear any that is left
+  keep.drop("localStorage", "visit");
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -460,9 +450,10 @@ if (booking) {
       hour: Number(value("hour")),
       message: value("message"),
     };
-    keep.set("localStorage", "visit", JSON.stringify(visit));
-    showBooked(visit, true);
+    showBooked(visit);
   });
+  // The button starts disabled: without this handler the browser would put the details in the page address
+  form.querySelector("[type='submit']").disabled = false;
 
   booked.querySelector(".change").addEventListener("click", () => {
     for (const name of ["name", "phone", "treatment", "message"]) form.elements[name].value = visit[name];
@@ -475,7 +466,6 @@ if (booking) {
   });
 
   booked.querySelector(".cancel").addEventListener("click", () => {
-    keep.drop("localStorage", "visit");
     visit = null;
     form.reset();
     drawDays();
