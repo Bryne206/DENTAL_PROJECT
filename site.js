@@ -48,6 +48,13 @@ themeToggle.addEventListener("click", () => {
   });
 });
 
+/* ---------- No pinch zoom on small screens ---------- */
+
+// iPhones ignore user-scalable=no in the browser, so the gesture is stopped here too.
+document.addEventListener("gesturestart", (event) => {
+  if (matchMedia("(max-width: 1080px)").matches) event.preventDefault();
+});
+
 /* ---------- Header and menu ---------- */
 
 const header = document.querySelector(".site-header");
@@ -243,6 +250,7 @@ all(".picker").forEach((picker) => {
 /* ---------- Scrolling: header frost and the growing clinic photo ---------- */
 
 const stage = document.querySelector(".clinic-stage");
+const pin = document.querySelector(".clinic-pin");
 let waiting = false;
 
 function onScroll() {
@@ -250,7 +258,9 @@ function onScroll() {
   header.classList.toggle("is-scrolled", scrollY > 20);
   if (stage && !calm) {
     const { top } = stage.getBoundingClientRect();
-    const travelled = (innerHeight * 0.55 - top) / (innerHeight * 0.95);
+    // innerHeight jumps when a phone's address bar hides; the pinned screen doesn't
+    const screen = pin.clientHeight;
+    const travelled = (screen * 0.55 - top) / (screen * 0.95);
     const grow = Math.min(1, Math.max(0, travelled));
     stage.style.setProperty("--grow", (grow * grow * (3 - 2 * grow)).toFixed(4));
   }

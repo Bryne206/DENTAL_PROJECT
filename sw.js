@@ -1,6 +1,6 @@
 // Keeps a copy of the site on the device so the installed app opens without a connection.
 // Change the version when files are renamed or removed.
-const CACHE = "eniola-2";
+const CACHE = "eniola-3";
 const FILES = [
   "./",
   "about.html",
