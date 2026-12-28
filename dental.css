@@ -54,6 +54,12 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  scrollbar-width: none;
+}
+
+/* Everything still scrolls, without a visible bar */
+::-webkit-scrollbar {
+  display: none;
 }
 
 html {
@@ -1299,11 +1305,6 @@ details[open] .plus {
   overflow-x: auto;
   scroll-padding-inline: clamp(24px, 4vw, 56px);
   scroll-snap-type: x proximity;
-  scrollbar-width: none;
-}
-
-.days::-webkit-scrollbar {
-  display: none;
 }
 
 .times {
@@ -1561,6 +1562,12 @@ html:not(.js) .install {
 /* ---------- Smaller screens ---------- */
 
 @media (max-width: 1080px) {
+  /* Fingers scroll the page but do not zoom it */
+  html,
+  body {
+    touch-action: pan-x pan-y;
+  }
+
   .js .header-tools .menu-toggle {
     display: grid;
   }
